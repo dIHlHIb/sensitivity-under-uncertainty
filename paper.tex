@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{sea}{HTML}{146A70}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,pdfauthor={dIHlHIb}]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\@oddhead{\vbox{\hbox to \textwidth{\small\color{sea}\running\hfil dIHlHIb}\vskip4pt\hrule height .3pt}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\front}[2]{\thispagestyle{plain}\hypersetup{pdftitle={#1}}
+\noindent{\raggedright\color{ink}\LARGE\bfseries #1\par}\vspace{6pt}
+\noindent{\large GitHub user dIHlHIb\par}\vspace{8pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}\par
+\noindent\textbf{Abstract.} #2\par}
+\newcommand{\disclosure}{\paragraph{Authorship and review.}
+The proofs, programs and text were produced with heavy use of AI systems.
+Two independent reviews, both by AI systems, re-derived the proofs. The first also revised the text and added the sharp example. No human expert or journal has reviewed this work.}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\raggedbottom
+\newcommand{\running}{Sensitivity under a promise on unknown inputs}
+\newcommand{\unk}{\mathord{?}}
+\newcommand{\bs}{\operatorname{bs}}
+\begin{document}
+\front{Sensitivity under a promise on unknown inputs}{Allow some input bits of a Boolean function to be unknown. Under any downward-closed promise on their positions, three complexity measures of the resulting problem are within a factor two of their counterparts on total Boolean tests. A single family shows that each factor is best possible. We deduce polynomial query bounds independent of the promise.}
+
+\sect{The question and the Boolean tests}
+Benson et al. \cite[\S8]{early} and their merged work \cite[\S8]{merged} ask for a sensitivity proof covering every limit $k$ on unknown bits. The unrestricted case has a linear relation between sensitivity and block sensitivity \cite[\S3]{merged}. The zero-budget case is Boolean. Our approach applies Huang's Boolean theorem \cite[Theorem 1.5]{huang} to a family of tests, one pair per possible set of unknown bits.
+
+Fix $f:\{0,1\}^n\to\{0,1\}$. A word $x$ over $\{0,1,\unk\}$ represents the face of all Boolean completions of its unknown positions $U$. Write $F(x)=b$ when $f$ is constantly $b$ on that face, and $F(x)=\unk$ otherwise. The legal masks $U$ form a nonempty family $\mathcal A$ closed under taking subsets.
+
+A sensitive block at $x$ is the set of differences from a legal word of different output. Sensitivity $s$ counts sensitive singletons and block sensitivity $\bs$ counts a largest disjoint packing of sensitive blocks. A certificate fixes observed symbols and forces the output among legal words. Let $C$ measure minimum certificate size. All three measures take the maximum over legal inputs. Let $D$ be minimum worst-case deterministic depth with queries revealing one ternary symbol.
+
+For $U\in\mathcal A$ and $b\in\{0,1\}$ define a total Boolean function on the remaining coordinates by
+\[
+ g_{U,b}(v)=1\quad\Longleftrightarrow\quad
+ f(v,w)=b\ \text{for every assignment }w\text{ on }U .
+\]
+Let $S,B,K$ be the maxima over these functions of Boolean sensitivity, block sensitivity and certificate complexity, respectively.
+
+\begin{theorem}
+For every such family,
+\[
+ S\le s\le 2S,\quad B\le\bs\le 2B,\quad K\le C\le 2K,\quad D\le 2K\bs .
+\]
+In particular $\bs\le 2s^4$, $C\le 2s^5$ and $D\le 4s^9$. The first three factors of two are simultaneously sharp in the limit, even with just one unknown allowed.
+\end{theorem}
+
+\newpage
+\sect{Transferring blocks and certificates}
+Holding the mask fixed, every change in a test changes $F$. A certificate for $F$ also certifies the test once the fixed unknown positions are discarded. This proves the three lower comparisons.
+
+\paragraph{Stable output.} Suppose $F(x)=b$. For each changed endpoint $y$ with different output choose a completion of $y$ of color $1-b$. Its restriction outside $U$ flips $g_{U,b}$ from one to zero. It differs from the original stable assignment on a nonempty subset of the original block. Thus disjoint blocks remain disjoint, and singletons stay singletons.
+
+A positive certificate for $g_{U,b}$ uses at most $K$ stable positions. Every completion of any word agreeing there has color $b$, whatever its mask. We will use this stable certificate even when other coordinates become unknown.
+
+\paragraph{Unknown output.} Fix completions $z_0,z_1$ of $x$ with their indicated colors. Split any disjoint packing by the new output $b$, necessarily stable. For each change to $b$ complete its endpoint to agree with $z_{1-b}$ outside the block. That is possible because the symbols there are unchanged. This flips $f$ on a nonempty subblock at the same witness for the whole class. Each class therefore contributes at most $B$ blocks, or $S$ singletons, since $g_{\varnothing,1}=f$.
+
+Take Boolean certificates for $f$ at both witnesses and record the \emph{actual} symbols of $x$ on their union, including any unknown symbols. A consistent word can still be completed separately to satisfy each witness certificate. Its output is unknown, proving $C\le 2K$.
+
+\sect{Testing a color under the promise}
+Decide whether the output is zero, then if necessary whether it is one. If neither test accepts, return $\unk$. For one color $b$, while both answers are possible choose a consistent positive example and query all unseen positions of its stable certificate. Each round costs at most $K$.
+
+At the start of any round $j$ fix one consistent negative example $y$. For \emph{each} round $i\le j$, separately modify $y$ on the coordinates newly tested in round $i$ to the values required by that round's certificate. Previously observed positions of the certificate already agree. This forces $b$ and only removes unknowns, hence preserves legality. The actual difference sets are nonempty and pairwise disjoint at $y$. Thus $j\le\bs$, even on paths ending positively. Two tests cost at most $2K\bs$ queries.
+
+\newpage
+\sect{Consequences for every budget}
+For a total Boolean function $h$, Huang's Theorem 1.5 gives $\bs(h)\le s(h)^4$. Also $C(h)\le s(h)\bs(h)$. Indeed the union of a maximal disjoint packing of inclusion-minimal sensitive blocks is a certificate, since an unhit change would supply another block. At the flipped endpoint of a minimal block every bit in it is sensitive by minimality. Applying these inequalities to the tests gives $B\le S^4$ and $K\le S^5$. Substitution proves the polynomial bounds, including the constant case.
+
+For $|U|\le k$ set $L=\max(s,n-k-1)$. Enlarge a stable face to a maximal monochromatic face fixing $r$ positions. If $n-r>k$, then $r\le n-k-1$. Otherwise flipping any fixed bit of the larger face changes its output by maximality, giving $r\le s$. Thus $L$ suffices for stable certificates. Applying the same argument at the two witnesses gives $\bs\le C\le2L$, since every certificate hits every sensitive block. The color tests now cost at most $2L\bs$. In particular the block bound is linear at $k=n$.
+
+\sect{A sharp example}
+For $m\ge1$ and disjoint $m$-bit groups $a,c$, let
+\[
+ f(z,a,c)=
+ \begin{cases}\bigvee_i a_i &z=0,\\ \bigwedge_i c_i &z=1.\end{cases}
+\]
+At $(\unk,0^m,1^m)$ every coordinate is sensitive. Resolving $z$ gives a stable answer, changing any $a_i$ to one forces one, and changing any $c_i$ to zero forces zero. Hence $s=\bs=C=D=2m+1$ at every budget $k\ge1$.
+
+Each test has certificates of size at most $m+1$. If the selector is stable, fix it and all stable bits of its chosen group. If it is erased, forcing one requires an observed one in $a$ and all of $c$ observed one. With the mask fixed this is either impossible or an OR conjoined with an AND. Success uses at most $m+1$ positions and failure at most $m$. For zero, interchange groups and complement bits. Conversely the empty-mask test at $(0,0^m,1^m)$ has $m+1$ sensitive bits. Thus $S=B=K=m+1$, as claimed.
+
+For unknown outputs, Lemma 3.8 of \cite{merged} already gives sensitivity at most $2s(f)-1$, where $s(f)$ is Boolean sensitivity. Their majority example on $2m+1$ bits shows that this is tight, with the same sensitivities $m+1$ and $2m+1$.
+
+\sect{Limits}
+Both endpoints are legal. The proof permits unlimited preprocessing and gives no bound on tree size. We do not claim optimal polynomial exponents.
+\disclosure
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{early} D. Benson et al. \href{https://arxiv.org/abs/2501.00831}{Hazard-free Decision Trees}. 2025.
+\bibitem{merged} D. Benson, B. Komarath, N. Mande, S. S. Nalli, J. Sarma and K. Sreenivasaiah. \href{https://arxiv.org/abs/2507.00148}{Sensitivity and Query Complexity under Uncertainty}. Full version, 2025.
+\bibitem{huang} H. Huang. \href{https://arxiv.org/abs/1907.00847}{Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture}. Annals of Mathematics 190 (2019), 949--955.
+\end{thebibliography}\endgroup
+\end{document}
