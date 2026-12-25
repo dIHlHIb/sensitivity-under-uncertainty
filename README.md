@@ -27,3 +27,9 @@ Only moves between legal words count. Unknown is an observable query answer. The
 The proofs, programs and text were produced with heavy use of AI systems. Two independent reviews, both by AI systems, re-derived the proofs. The first also revised the text and added the sharp example. No human expert or journal has reviewed this work.
 
 The code is under MIT and the text under CC BY 4.0. See [LICENSE](LICENSE).
+
+## Partial Lean proof
+
+Lean proves all three factor-two comparisons and the query bound D ≤ 2K·bs for downward-closed promises, expressed as implications between upper bounds. It does not prove the Boolean inequalities used for the polynomial corollaries, those corollaries themselves, the budget refinements or sharpness.
+
+Run `sh check.sh` here with Python 3 and Lean 4.19.0. Set `LEAN` if the executable is outside PATH. See [STATUS.md](STATUS.md) for the statement comparison, limits and [axiom reports](lean/AXIOMS.txt). The proofs use no native evaluation.
