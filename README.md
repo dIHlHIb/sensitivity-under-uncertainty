@@ -16,11 +16,11 @@ Run from this directory with Python 3.8 or later. The tests use only the standar
 python3 -B check.py
 ```
 
-The program enumerates all Boolean tables and nonempty downward-closed promises on one to three coordinates. It computes minimum hitting sets, maximum disjoint packings and optimal query depth by minimax over possible inputs. The counts are 8, 80 and 4,864, totaling 4,952. It then checks every positive budget for selector groups of sizes one and two. The slice and promised maxima are 2 and 3, then 3 and 5. These are small cases only. The general statement rests on the written proof.
+The program enumerates all Boolean tables and nonempty downward-closed promises on one to three coordinates. It computes minimum hitting sets, maximum disjoint packings and optimal query depth by minimax over possible inputs. The counts are 8, 80 and 4,864, totaling 4,952. It then checks every positive budget for selector groups of sizes one and two. The slice and promised maxima are 2 and 3, then 3 and 5. These are small cases only. The general statement is proved in the paper and in Lean.
 
 ## Limits
 
-Only moves between legal words count. Unknown is an observable query answer. The result concerns query depth with unrestricted preprocessing. It gives no efficient synthesis or tree-size guarantee. The [proof](paper.tex) uses the ordinary Boolean sensitivity theorem as an input, so it is not a new proof of that theorem. It does not give optimal polynomial exponents. The fourth-power bound does not specialize to the known linear bound when all bits may be unknown. The paper recovers that case by a separate argument.
+Only moves between legal words count. Unknown is an observable query answer. The result concerns query depth with unrestricted preprocessing. It gives no efficient synthesis or tree-size guarantee. The [proof](paper.tex) uses the ordinary Boolean sensitivity theorem as an input, so it is not a new proof of that theorem. The Lean files include their own proof of the fourth-power bound. It does not give optimal polynomial exponents. The fourth-power bound does not specialize to the known linear bound when all bits may be unknown. The paper recovers that case by a separate argument.
 
 ## Review and licensing
 
@@ -28,8 +28,12 @@ The proofs, programs and text were produced with heavy use of AI systems. Two in
 
 The code is under MIT and the text under CC BY 4.0. See [LICENSE](LICENSE).
 
-## Partial Lean proof
+## Lean coverage
 
-Lean proves all three factor-two comparisons and the query bound D ≤ 2K·bs for downward-closed promises, expressed as implications between upper bounds. It does not prove the Boolean inequalities used for the polynomial corollaries, those corollaries themselves, the budget refinements or sharpness.
+For every nonempty downward-closed family of masks, [`Promise.main`](lean/Main.lean) proves all three factor-two comparisons for the exact finite measures, the query bound D ≤ 2K·bs and the polynomial bounds bs ≤ 2s⁴, C ≤ 2s⁵ and D ≤ 4s⁹. The proof includes the Boolean fourth-power inequality.
 
-Run `sh check.sh` here with Python 3 and Lean 4.19.0. Set `LEAN` if the executable is outside PATH. See [STATUS.md](STATUS.md) for the statement comparison, limits and [axiom reports](lean/AXIOMS.txt). The proofs use no native evaluation.
+Lean also proves the [budget refinements](lean/Budget.lean) with L = max(s, n−k−1), including the linear bound when all bits may be unknown. The [selector proof](lean/Sharp.lean) gives the exact values at every positive budget and shows that all three factors are simultaneously sharp even when only one bit may be unknown. The earlier 2s(f) − 1 bound for unknown outputs and the enumeration program are outside this formalization.
+
+Run `sh check.sh` here with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. The script rebuilds every module and compares the sorted [axiom reports](lean/AXIOMS.txt) exactly. The proofs use no native evaluation. See [STATUS.md](STATUS.md) for the statements and examples.
+
+The formalization was written with heavy use of AI systems.
