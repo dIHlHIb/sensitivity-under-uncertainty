@@ -2,7 +2,7 @@
 
 **PROVED** for the complete mathematical theorem. [`Promise.main`](lean/Main.lean) applies to every n, every Boolean function and every nonempty family of legal masks closed under subsets. `Bounds` gives the ten inequalities for the same seven exact measures. `Promise.exampleMain` instantiates it with two-bit exclusive OR and at most one unknown. [`Selector.simultaneous`](lean/Sharp.lean) proves the sharpness clause. `exampleSharp` instantiates the comparison with factor 3/2.
 
-The variables S, B and K in the note refer to Boolean **tests**. The symbol B in the Lean theorem depth has a different role. It bounds **promised block sensitivity**.
+The variables S, B and K in the paper refer to Boolean **tests**. The symbol B in the Lean theorem depth has a different role. It bounds **promised block sensitivity**.
 
 | Claim | Coverage in namespace Promise |
 |---|---|

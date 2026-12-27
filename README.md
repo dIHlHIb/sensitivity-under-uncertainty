@@ -20,7 +20,7 @@ The program enumerates all Boolean tables and nonempty downward-closed promises 
 
 ## Limits
 
-Only moves between legal words count. Unknown is an observable query answer. The result concerns query depth with unrestricted preprocessing. It gives no efficient synthesis or tree-size guarantee. The [proof](paper.tex) uses the ordinary Boolean sensitivity theorem as an input, so it is not a new proof of that theorem. The Lean files include their own proof of the fourth-power bound. It does not give optimal polynomial exponents. The fourth-power bound does not specialize to the known linear bound when all bits may be unknown. The paper recovers that case by a separate argument.
+Only moves between legal words count. Unknown is an observable query answer. The result concerns query depth with unrestricted preprocessing. It gives no efficient synthesis or tree-size guarantee. The [proof](paper.tex) uses the ordinary Boolean sensitivity theorem as an input, so it is not a new proof of that theorem. The Lean files include their own proof of the fourth-power bound. The result does not give optimal polynomial exponents. The fourth-power bound does not specialize to the known linear bound when all bits may be unknown. The paper recovers that case by a separate argument.
 
 ## Review and licensing
 
@@ -29,6 +29,8 @@ The proofs, programs and text were produced with heavy use of AI systems. Two in
 The code is under MIT and the text under CC BY 4.0. See [LICENSE](LICENSE).
 
 ## Lean coverage
+
+Here s, bs and C are the sensitivity, block sensitivity and certificate complexity of the promised problem, and D is its deterministic query depth. S, B and K are the maxima of the first three measures over the Boolean tests.
 
 For every nonempty downward-closed family of masks, [`Promise.main`](lean/Main.lean) proves all three factor-two comparisons for the exact finite measures, the query bound D ≤ 2K·bs and the polynomial bounds bs ≤ 2s⁴, C ≤ 2s⁵ and D ≤ 4s⁹. The proof includes the Boolean fourth-power inequality.
 
